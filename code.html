@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dwarfer code</title>
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #ffffff;
+        font-family: sans-serif;
+        color: #222;
+      }
+
+      form {
+        display: flex;
+        flex-direction: column;
+        padding: 0;
+        width: fit-content;
+        min-width: 400px;
+        margin-bottom: 20px;
+      }
+
+      .container {
+        text-align: center;
+        max-width: 400px;
+      }
+
+      h1 {
+        font-weight: 500;
+        margin-bottom: 1rem;
+      }
+
+      input {
+        padding: 0.5rem;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        margin-bottom: 1rem;
+        font-size: 1rem;
+      }
+
+      button {
+        background: #007d9c;
+        color: white;
+        border: none;
+        padding: 0.5rem 1rem;
+        border-radius: 4px;
+        font-size: 1rem;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #006a85;
+      }
+
+      .button-div {
+        display: flex;
+        justify-content: end;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Dwarf baked</h1>
+      <form>
+        <input type="text" id="u" disabled value="%s" />
+
+        <div class="button-div">
+          <button
+            type="button"
+            onclick="copyButton()"
+          >
+            Copy to clipboard
+          </button>
+        </div>
+      </form>
+      <a href="/">Go back</a>
+    </div>
+  </body>
+  <script> 
+    function copyButton(event) {
+      navigator.clipboard.writeText(document.getElementById('u').value);
+      document.querySelector("button").innerText = "Copied"
+    }
+  </script>
+</html>
